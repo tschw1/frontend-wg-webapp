@@ -1,36 +1,35 @@
-import { HouseHeart, ChartLine, SquareCheckBig, RectangleEllipsis } from 'lucide-react';
+import { HouseHeart, LayoutDashboard, RectangleEllipsis, Wallet } from "lucide-react";
+
+const linkBase =
+    "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-3 hover:text-primary transition-colors";
+const iconSize = "h-7 w-7";
 
 export default function Sidebar() {
-    return(
-        <div className={"fixed left-4 top-1/2 -translate-y-1/2 z-50"}>
-            <div className={"h-11/12 border rounded-2xl shadow-lg bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/10"}>
-                    <nav className={"w-24 flex flex-col gap-20 p-3 my-6"}>
-                        <div className={"flex flex-col gap-1 items-center justify-center"}>
-                            <a href={"#"} className={"hover:text-primary transition-colors"}>
-                                <HouseHeart className={"h-8 w-8"}/>
-                            </a>
-                            <a href={"#"} className={"flex hover:text-primary transition-colors"}>Home</a>
-                        </div>
-                        <div className={"flex flex-col gap-1 items-center justify-center"}>
-                            <a href={"#"} className={"hover:text-primary transition-colors"}>
-                                <ChartLine className={"h-8 w-8"} />
-                            </a>
-                            <a href={"#"} className={"flex hover:text-primary transition-colors"}>Finanzen</a>
-                        </div>
-                        <div className={"flex flex-col gap-1 items-center justify-center"}>
-                            <a href={"#"} className={"hover:text-primary transition-colors"}>
-                                <SquareCheckBig className={"h-8 w-8"} />
-                            </a>
-                            <a href={"#"} className={"flex hover:text-primary transition-colors"}>Aufgaben</a>
-                        </div>
-                        <div className={"flex flex-col gap-1 items-center justify-center"}>
-                            <a href={"#"} className={"hover:text-primary transition-colors"}>
-                                <RectangleEllipsis className={"h-8 w-8"} />
-                            </a>
-                            <a href={"#"} className={"flex hover:text-primary transition-colors"}>Mehr</a>
-                        </div>
-                    </nav>
+    return (
+        <div className="fixed left-4 top-1/2 z-50 hidden -translate-y-1/2 md:block theme-fresh">
+            <div className="rounded-2xl border shadow-lg bg-white/70 backdrop-blur supports-backdrop-filter:bg-white/60">
+                <nav className="w-24 flex flex-col gap-8 p-4">
+                    <a href="/home" className={linkBase}>
+                        <HouseHeart className={iconSize} />
+                        <span className="text-xs">Home</span>
+                    </a>
+
+                    <a href="/dash" className={linkBase}>
+                        <LayoutDashboard className={iconSize} />
+                        <span className="text-xs">Dashboard</span>
+                    </a>
+
+                    <a href="/finanzen" className={linkBase}>
+                        <Wallet className={iconSize} />
+                        <span className="text-xs">Finanzen</span>
+                    </a>
+
+                    <a href="#" className={linkBase}>
+                        <RectangleEllipsis className={iconSize} />
+                        <span className="text-xs">Mehr</span>
+                    </a>
+                </nav>
             </div>
         </div>
-    )
+    );
 }

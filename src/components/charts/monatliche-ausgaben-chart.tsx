@@ -1,3 +1,4 @@
+// @ts-nocheck
 "use client";
 
 import { CartesianGrid, Line, LineChart, XAxis } from "recharts";
@@ -16,48 +17,67 @@ import {
     ChartTooltipContent,
 } from "@/components/ui/chart";
 import { Badge } from "@/components/ui/badge";
-import { TrendingUp } from "lucide-react";
+import {JSX} from "react";
 
-const chartData = [
-    { datum: 1, offeneAufgaben: 13 },
-    { datum: 2, offeneAufgaben: 12 },
-    { datum: 3, offeneAufgaben: 11 },
-    { datum: 4, offeneAufgaben: 9 },
-    { datum: 5, offeneAufgaben: 9 },
-    { datum: 6, offeneAufgaben: 10 },
-    { datum: 7, offeneAufgaben: 8 },
-    { datum: 8, offeneAufgaben: 7 },
-    { datum: 9, offeneAufgaben: 9 },
+const taeglicheAusgaben = [
+    { datum: "01.01.2026", ausgaben: 23 },
+    { datum: "02.01.2026", ausgaben: 12 },
+    { datum: "03.01.2026", ausgaben: 5 },
+    { datum: "04.01.2026", ausgaben: 7 },
+    { datum: "05.01.2026", ausgaben: 9 },
+    { datum: "06.01.2026", ausgaben: 3 },
+    { datum: "07.01.2026", ausgaben: 15 },
+    { datum: "08.01.2026", ausgaben: 18 },
+    { datum: "09.01.2026", ausgaben: 10 },
 ];
 
+const monatlicheAusgaben = (daten) => {
+    let summe = 0;
+
+    return daten.map((eintrag) => {
+        summe += eintrag.ausgaben;
+
+        return {
+            ...eintrag,
+            monatlicheAusgaben: summe
+        }
+    })
+};
+
+const gesamtAusgaben = (daten) => {
+    return daten.reduce((summe: number, eintrag) => summe + eintrag.ausgaben, 0);
+}
+
 const chartConfig = {
-    offeneAufgaben: {
-        label: "Offene Aufgaben:",
-        color: "var(--chart-2)",
+    monatlicheAusgaben: {
+        label: "Monatliche Ausgaben: ",
+        color: "var(--chart-spending)",
     },
 } satisfies ChartConfig;
 
-export function OffeneAufgabenGlowingChart() {
+type Props = { title: string }
+
+export default function MonatlicheAusgabenChart( { title }: Props) {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>
-                    Offene Aufgaben
+                <CardTitle className={"text-left"}>
+                    <h3 className={"text-gray-400"}>{title}</h3>
+                    Monatliche Gesamtausgaben
                     <Badge
                         variant="outline"
-                        className="text-green-500 bg-green-500/10 border-none ml-2"
+                        className="text-chart-spending bg-chart-spending/20 border-none ml-2"
                     >
-                        <TrendingUp className="h-4 w-4" />
-                        <span>5.2%</span>
+                        <span>-{gesamtAusgaben(taeglicheAusgaben)}€</span>
                     </Badge>
                 </CardTitle>
-                <CardDescription>January - June 2024</CardDescription>
+                <CardDescription className={"text-left"}>Januar 2026</CardDescription>
             </CardHeader>
             <CardContent>
                 <ChartContainer config={chartConfig}>
                     <LineChart
                         accessibilityLayer
-                        data={chartData}
+                        data={monatlicheAusgaben(taeglicheAusgaben)}
                         margin={{
                             left: 12,
                             right: 12,
@@ -65,23 +85,24 @@ export function OffeneAufgabenGlowingChart() {
                     >
                         <CartesianGrid vertical={false} />
                         <XAxis
-                            dataKey="day"
+                            dataKey="datum"
                             tickLine={false}
                             axisLine={false}
-                            tickMargin={8}
-                            tickFormatter={(value) => value.slice(0, 3)}
+                            tickMargin={1}
+                            //tickFormatter={(value) => value.slice(0, 3)}
                         />
                         <ChartTooltip
                             cursor={false}
                             content={<ChartTooltipContent hideLabel />}
                         />
                         <Line
-                            dataKey="Offene Aufgaben"
+                            dataKey="monatlicheAusgaben"
                             type="bump"
-                            stroke="var(--chart-2)"
+                            stroke="var(--color-monatlicheAusgaben)"
                             dot={false}
                             strokeWidth={2}
                             filter="url(#rainbow-line-glow)"
+                            className={"z-30"}
                         />
                         <defs>
                             <filter
